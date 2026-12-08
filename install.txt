@@ -1,0 +1,22 @@
+Debian / Ubuntu
+
+sudo apt install vim
+Fedora / RHEL
+
+sudo dnf install vim
+Arch
+
+sudo pacman -S vim
+openSUSE
+
+sudo zypper install vim
+Alpine
+
+sudo apk add vim
+macOS (Homebrew)
+
+brew install vim
+Windows (winget / choco)
+
+winget install vim.vim
+choco install vim

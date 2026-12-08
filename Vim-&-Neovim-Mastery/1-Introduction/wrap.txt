@@ -1,0 +1,831 @@
+*** 3. Getting Started with Modes ***
+# **Vim Basics – Structured Lecture Notes**
+
+## **1. Introduction to Vim**
+
+**Vim** is a terminal-based text editor used to create, edit, and manage text files.
+
+Unlike traditional text editors such as Notepad or VS Code, Vim uses different **modes** to control how the keyboard behaves.
+
+### **1.1 Opening Vim**
+
+Open your terminal and type:
+
+-------------------code----------------------
+vim
+-------------------code----------------------
+
+Press `Enter`.
+
+Vim opens in **Normal Mode** by default.
+
+At first, pressing keyboard letters will not insert text. This is normal because Vim interprets keyboard keys as commands rather than characters.
+
+### **1.2 Exiting Vim**
+
+To exit Vim:
+
+1. Press `Esc` to return to Normal Mode.
+2. Press `:` to open the command line.
+3. Type `q`.
+4. Press `Enter`.
+
+Command:
+
+-------------------code----------------------
+:q
+-------------------code----------------------
+
+This is the basic quit command.
+
+## **2. Creating and Editing a File**
+
+Let's create a new text file.
+
+### **2.1 Open or Create a File**
+
+In your terminal:
+
+-------------------code----------------------
+vim hello.txt
+-------------------code----------------------
+
+- If `hello.txt` already exists, Vim opens it.
+- If it does not exist, Vim opens a new empty buffer.
+- The file will be created when you save it.
+
+### **2.2 Enter Insert Mode**
+
+Vim starts in Normal Mode. To start writing text:
+
+1. Press `i`.
+2. Look at the bottom-left corner.
+3. You should see `-- INSERT --`.
+4. Start typing.
+
+Example text:
+
+-------------------code----------------------
+Hello, World!
+I am learning Vim.
+This is my first text file.
+-------------------code----------------------
+
+### **2.3 Return to Normal Mode**
+
+When you finish writing:
+
+-------------------code----------------------
+Esc
+-------------------code----------------------
+
+The `-- INSERT --` indicator disappears.
+
+You are now back in Normal Mode.
+
+### **2.4 Save and Exit**
+
+Press `:` and type:
+
+-------------------code----------------------
+:wq
+-------------------code----------------------
+
+Meaning:
+
+- `w` = Write (save).
+- `q` = Quit.
+
+Vim saves the file and exits.
+
+### **2.5 Verify the File**
+
+Back in your terminal, run:
+
+-------------------code----------------------
+cat hello.txt
+-------------------code----------------------
+
+The terminal displays the contents of the saved file.
+
+## **3. Essential Vim Exit Commands**
+
+These are the three most important commands to memorize.
+
+| Command | Description                 |
+| ------- | --------------------------- |
+| `:q`    | Quit Vim                    |
+| `:wq`   | Save and quit               |
+| `:q!`   | Quit without saving changes |
+
+### **3.1 Quit Without Saving**
+
+If you made changes but do not want to save them:
+
+-------------------code----------------------
+:q!
+-------------------code----------------------
+
+The exclamation mark (`!`) forces Vim to quit without saving unsaved changes.
+
+**Important:** `:q` may refuse to exit if you have unsaved changes. Use `:q!` only when you intentionally want to discard them.
+
+## **4. Understanding Vim's Four Modes**
+
+Modes are the most important concept in Vim.
+
+Unlike conventional editors, Vim changes the behavior of your keyboard depending on the current mode.
+
+There are four main modes covered in this lecture.
+
+### **4.1 Normal Mode**
+
+Default mode
+
+When you open Vim, you automatically enter Normal Mode.
+
+In this mode:
+
+- Keyboard keys execute commands.
+- You can move around the document.
+- You can delete, copy, and manipulate text.
+- Pressing a letter does not automatically insert it into the document.
+
+Example:
+
+-------------------code----------------------
+j
+-------------------code----------------------
+
+Moves the cursor down one line instead of inserting the letter `j`.
+
+### **4.2 Insert Mode**
+
+Insert Mode is where you write and edit text.
+
+To enter Insert Mode:
+
+-------------------code----------------------
+i
+-------------------code----------------------
+
+The bottom-left corner displays:
+
+-------------------code----------------------
+-- INSERT --
+-------------------code----------------------
+
+Now you can type normally.
+
+Example:
+
+-------------------code----------------------
+Learning Vim is useful.
+I can now write text.
+-------------------code----------------------
+
+To leave Insert Mode:
+
+-------------------code----------------------
+Esc
+-------------------code----------------------
+
+You return to Normal Mode.
+
+### **4.3 Command-Line Mode**
+
+Command-Line Mode allows you to execute commands such as saving, quitting, and changing settings.
+
+To enter it:
+
+-------------------code----------------------
+:
+-------------------code----------------------
+
+The cursor moves to the command line at the bottom of the screen.
+
+Examples:
+
+-------------------code----------------------
+:w
+:q
+:set number
+-------------------code----------------------
+
+Press `Enter` to execute a command.
+
+Press `Esc` to cancel or leave the command line.
+
+### **4.4 Visual Mode**
+
+Visual Mode allows you to select text.
+
+To enter Visual Mode:
+
+-------------------code----------------------
+v
+-------------------code----------------------
+
+The bottom-left corner displays:
+
+-------------------code----------------------
+-- VISUAL --
+-------------------code----------------------
+
+Move the cursor to highlight text.
+
+Press `Esc` to return to Normal Mode.
+
+Visual Mode is useful when you want to select a specific section of text before performing an operation.
+
+### **4.5 Comparison of the Four Modes**
+
+| Mode         | How to enter | Main purpose             |
+| ------------ | ------------ | ------------------------ |
+| Normal       | `Esc`        | Navigation and commands  |
+| Insert       | `i`          | Writing and editing text |
+| Command-Line | `:`          | Execute Vim commands     |
+| Visual       | `v`          | Select text              |
+
+**Most important rule:**
+
+Pressing `Esc` returns you to Normal Mode.
+
+If you ever feel lost in Vim, press `Esc`.
+
+## **5. Moving Around in Vim**
+
+Vim provides keyboard shortcuts for navigating documents.
+
+Instead of relying on arrow keys, Vim traditionally uses:
+
+- `h`
+- `j`
+- `k`
+- `l`
+
+These keys are located together on the keyboard's home row.
+
+### **5.1 Basic Navigation**
+
+## **Vim Navigation Keys**
+
+**K**
+
+Up
+
+**H**
+
+Left
+
+**J**
+
+Down
+
+**L**
+
+Right
+
+| Key | Action                   |
+| --- | ------------------------ |
+| `h` | Move left one character  |
+| `j` | Move down one line       |
+| `k` | Move up one line         |
+| `l` | Move right one character |
+
+### **5.2 Why Use H, J, K, and L?**
+
+There are two main reasons:
+
+1. **Keyboard position:** These keys are close together on the home row.
+2. **Efficiency:** You can navigate without moving your hand toward the arrow keys.
+
+With practice, these movements become muscle memory.
+
+### **5.3 Using Numbers as Multipliers**
+
+One of Vim's powerful features is combining numbers with movement commands.
+
+The general pattern is:
+
+-------------------code----------------------
+number + movement key
+-------------------code----------------------
+
+Examples:
+
+-------------------code----------------------
+5j
+-------------------code----------------------
+
+Move down five lines.
+
+-------------------code----------------------
+3l
+-------------------code----------------------
+
+Move right three characters.
+
+-------------------code----------------------
+10k
+-------------------code----------------------
+
+Move up ten lines.
+
+-------------------code----------------------
+20j
+-------------------code----------------------
+
+Move down twenty lines.
+
+The number acts as a multiplier.
+
+### **5.4 Opening a File at a Specific Line**
+
+You can tell Vim to open a file and position the cursor on a particular line.
+
+Example:
+
+-------------------code----------------------
+vim +12 hello.txt
+-------------------code----------------------
+
+Explanation:
+
+- `vim` opens the editor.
+- `+12` tells Vim to position the cursor on line 12.
+- `hello.txt` specifies the file.
+
+This is particularly useful when debugging code or reviewing large files.
+
+## **6. Displaying Line Numbers**
+
+By default, Vim does not display line numbers.
+
+You can enable them using Vim settings.
+
+### **6.1 Enable Absolute Line Numbers**
+
+Open Vim and enter:
+
+-------------------code----------------------
+:set number
+-------------------code----------------------
+
+Press `Enter`.
+
+You will now see line numbers on the left side of the document.
+
+Example:
+
+-------------------code----------------------
+1  Hello, World!
+2  Learning Vim.
+3  Understanding Normal Mode.
+4  Understanding Insert Mode.
+-------------------code----------------------
+
+This makes it easier to identify specific lines.
+
+### **6.2 Enable Relative Line Numbers**
+
+Relative line numbers display the distance between the current cursor position and other lines.
+
+Enter:
+
+-------------------code----------------------
+:set relativenumber
+-------------------code----------------------
+
+The line containing the cursor displays its actual line number, while other lines display their distance from the cursor.
+
+Example:
+
+-------------------code----------------------
+ 3  First line
+ 2  Second line
+ 1  Third line
+ 4  Fourth line
+ 5  Fifth line
+-------------------code----------------------
+
+The exact values depend on the cursor's position.
+
+### **6.3 Why Are Relative Numbers Useful?**
+
+Suppose you want to move down eight lines.
+
+Instead of counting the lines manually, look at the relative number displayed next to the target line.
+
+Then type:
+
+-------------------code----------------------
+8j
+-------------------code----------------------
+
+You can navigate much faster.
+
+### **6.4 Enable Both Number Systems**
+
+The recommended setup is to enable absolute and relative line numbers together.
+
+Command:
+
+-------------------code----------------------
+:set number relativenumber
+-------------------code----------------------
+
+Now:
+
+- The current line displays its absolute position.
+- Other lines display their relative distance.
+
+This combines the advantages of both numbering systems.
+
+### **6.5 Save These Settings Permanently**
+
+The lecture mentions that experienced Vim users usually put their preferred settings inside a configuration file called `.vimrc`.
+
+To open it:
+
+-------------------code----------------------
+vim ~/.vimrc
+-------------------code----------------------
+
+Add:
+
+-------------------code----------------------
+set number
+set relativenumber
+-------------------code----------------------
+
+Save and exit:
+
+-------------------code----------------------
+:wq
+-------------------code----------------------
+
+These settings will be applied automatically when Vim starts.
+
+**Best practice:** Keep frequently used editor preferences in `.vimrc` instead of manually configuring Vim every time.
+
+## **7. Using Vim's Built-in Help System**
+
+Vim includes a complete documentation system.
+
+You do not need a browser to look up basic Vim commands.
+
+### **7.1 Open the Main Help Page**
+
+Inside Vim, enter:
+
+-------------------code----------------------
+:help
+-------------------code----------------------
+
+Press `Enter`.
+
+Vim opens its built-in documentation.
+
+You can navigate through the help page like a normal Vim document.
+
+### **7.2 Close the Help Window**
+
+To close the current help window:
+
+-------------------code----------------------
+:q
+-------------------code----------------------
+
+This closes the help window without necessarily closing your original file.
+
+### **7.3 Look Up a Specific Key**
+
+You can search the documentation for individual keys.
+
+Example:
+
+-------------------code----------------------
+:help w
+-------------------code----------------------
+
+This opens the documentation for the `w` command.
+
+### **7.4 Look Up a Command-Line Command**
+
+To find documentation about the quit command:
+
+-------------------code----------------------
+:help :q
+-------------------code----------------------
+
+Notice the colon before `q`.
+
+It tells Vim that you want information about the Command-Line Mode command, rather than a normal-mode key.
+
+### **7.5 Look Up a Command Combination**
+
+For example, to learn about deleting an entire line:
+
+-------------------code----------------------
+:help dd
+-------------------code----------------------
+
+This opens documentation for the `dd` command.
+
+In Normal Mode, `dd` deletes the current line.
+
+### **7.6 Useful Help Commands**
+
+| Command    | Description                        |
+| ---------- | ---------------------------------- |
+| `:help`    | Open the main help page            |
+| `:help w`  | Documentation for the `w` key      |
+| `:help :q` | Documentation for the quit command |
+| `:help dd` | Documentation for deleting a line  |
+| `:q`       | Close the current help window      |
+
+**Best practice:** Whenever you encounter an unfamiliar Vim command, use `:help` to understand its behavior and discover related commands.
+
+# **8. Practical Exercises**
+
+Practice the following exercises to reinforce what you learned.
+
+### **Exercise 1: Create a File**
+
+1. Open your terminal.
+2. Create a file called `practice.txt`.
+3. Enter Insert Mode.
+4. Write three lines.
+5. Save and quit.
+
+Commands:
+
+-------------------code----------------------
+vim practice.txt
+-------------------code----------------------
+
+Inside Vim:
+
+-------------------code----------------------
+i
+-------------------code----------------------
+
+Write:
+
+-------------------code----------------------
+My first Vim exercise.
+I am learning Vim modes.
+I can navigate using keyboard shortcuts.
+-------------------code----------------------
+
+Then:
+
+-------------------code----------------------
+Esc
+-------------------code----------------------
+
+-------------------code----------------------
+:wq
+-------------------code----------------------
+
+### **Exercise 2: Practice Navigation**
+
+Open the file:
+
+-------------------code----------------------
+vim practice.txt
+-------------------code----------------------
+
+Practice:
+
+-------------------code----------------------
+j
+k
+h
+l
+5j
+3k
+-------------------code----------------------
+
+Remember to be in Normal Mode.
+
+### **Exercise 3: Enable Line Numbers**
+
+Inside Vim:
+
+-------------------code----------------------
+:set number relativenumber
+-------------------code----------------------
+
+Practice moving around and observe how the numbers change.
+
+### **Exercise 4: Practice the Help System**
+
+Inside Vim:
+
+-------------------code----------------------
+:help
+-------------------code----------------------
+
+Then try:
+
+-------------------code----------------------
+:help dd
+-------------------code----------------------
+
+Close each help window using:
+
+-------------------code----------------------
+:q
+-------------------code----------------------
+
+# **9. Important Notes and Best Practices**
+
+1. **Always remember Normal Mode:** Vim opens in Normal Mode by default.
+2. **Use Esc frequently:** It is the easiest way to return to Normal Mode.
+3. **Memorize the three exit commands:**
+   - `:q` – Quit.
+   - `:wq` – Save and quit.
+   - `:q!` – Quit without saving.
+4. **Learn H, J, K, and L:** They are fundamental navigation commands.
+5. **Use numeric multipliers:** Commands such as `10j` make navigation faster.
+6. **Enable line numbers:** Absolute and relative numbering are useful when editing code.
+7. **Configure&#x20;**`.vimrc`**:** Save your preferred settings permanently.
+8. **Use built-in documentation:** `:help` is an excellent learning resource.
+9. **Check your mode:** The bottom-left corner indicates whether you are in Insert or Visual Mode. An empty indicator generally means Normal Mode.
+
+# **10. Complete Command Cheat Sheet**
+
+| Command / Key                | Function                              |
+| ---------------------------- | ------------------------------------- |
+| `vim`                        | Open Vim                              |
+| `vim filename`               | Open or create a file                 |
+| `vim +12 filename`           | Open file at line 12                  |
+| `i`                          | Enter Insert Mode                     |
+| `v`                          | Enter Visual Mode                     |
+| `Esc`                        | Return to Normal Mode                 |
+| `:`                          | Enter Command-Line Mode               |
+| `:q`                         | Quit                                  |
+| `:w`                         | Save                                  |
+| `:wq`                        | Save and quit                         |
+| `:q!`                        | Quit without saving                   |
+| `h`                          | Move left                             |
+| `j`                          | Move down                             |
+| `k`                          | Move up                               |
+| `l`                          | Move right                            |
+| `5j`                         | Move down five lines                  |
+| `3l`                         | Move right three characters           |
+| `10k`                        | Move up ten lines                     |
+| `:set number`                | Enable absolute line numbers          |
+| `:set relativenumber`        | Enable relative line numbers          |
+| `:set number relativenumber` | Enable both                           |
+| `:help`                      | Open Vim documentation                |
+| `:help w`                    | Look up the `w` key                   |
+| `:help :q`                   | Look up the quit command              |
+| `:help dd`                   | Look up the delete-line command       |
+| `dd`                         | Delete the current line               |
+| `cat filename`               | Display file contents in the terminal |
+
+# **11. Full Final Code and Configuration**
+
+This section contains the complete commands and configuration from the lecture in one place.
+
+### **11.1 Terminal Commands**
+
+-------------------code----------------------
+# Open Vim
+vim
+
+# Create or open a text file
+vim hello.txt
+
+# Open a file at line 12
+vim +12 hello.txt
+
+# Display saved file contents
+cat hello.txt
+
+# Open Vim configuration
+vim ~/.vimrc
+
+# Display file contents
+cat ~/.vimrc
+-------------------code----------------------
+
+### **11.2 Vim Commands**
+
+Execute these commands inside Vim:
+
+-------------------code----------------------
+" Save file
+:w
+
+" Quit Vim
+:q
+
+" Save and quit
+:wq
+
+" Quit without saving
+:q!
+
+" Enable absolute line numbers
+:set number
+
+" Enable relative line numbers
+:set relativenumber
+
+" Enable both numbering systems
+:set number relativenumber
+
+" Open built-in help
+:help
+
+" Look up the w key
+:help w
+
+" Look up the quit command
+:help :q
+
+" Look up the delete-line command
+:help dd
+-------------------code----------------------
+
+### **11.3 Navigation and Mode Shortcuts**
+
+These are keyboard shortcuts, not commands to type into the command line.
+
+-------------------code----------------------
+i       Enter Insert Mode
+v       Enter Visual Mode
+Esc     Return to Normal Mode
+
+h       Move left
+j       Move down
+k       Move up
+l       Move right
+
+5j      Move down 5 lines
+3l      Move right 3 characters
+10k     Move up 10 lines
+
+dd      Delete current line
+-------------------code----------------------
+
+### **11.4 Complete&#x20;**`.vimrc`**&#x20;Configuration**
+
+Create or edit your configuration:
+
+-------------------code----------------------
+vim ~/.vimrc
+-------------------code----------------------
+
+Add the following:
+
+-------------------code----------------------
+
+" Show absolute line numbers
+set number
+
+" Show relative line numbers
+set relativenumber
+
+-------------------code----------------------
+
+Save the configuration:
+
+-------------------code----------------------
+:wq
+-------------------code----------------------
+
+Vim will now automatically enable both numbering systems whenever it starts.
+
+# **12. Summary**
+
+This lecture introduced the essential foundations of Vim.
+
+The most important concepts are:
+
+1. **Vim starts in Normal Mode**, where keyboard keys execute commands.
+2. **Insert Mode** allows you to write and edit text.
+3. **Command-Line Mode** allows you to save, quit, and configure Vim.
+4. **Visual Mode** allows you to select text.
+5. **Esc** returns you to Normal Mode.
+6. `:wq` saves and exits, while `:q!` exits without saving.
+7. **H, J, K, L** are the fundamental navigation keys.
+8. **Numbers before movement commands** allow you to move multiple lines or characters.
+9. `:set number relativenumber` enables both absolute and relative line numbers.
+10. `:help` provides access to Vim's built-in documentation.
+
+**The five things to memorize first:**
+
+-------------------code----------------------
+i       Start typing
+Esc     Return to Normal Mode
+:wq     Save and quit
+:q!     Quit without saving
+h j k l Navigate
+-------------------code----------------------
+
+**Final takeaway:** The key to learning Vim is understanding its modes first. Once you become comfortable switching between Normal Mode, Insert Mode, Command-Line Mode, and Visual Mode, the rest of Vim becomes much easier to learn.
